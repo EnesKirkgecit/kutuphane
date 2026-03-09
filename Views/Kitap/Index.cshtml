@@ -1,0 +1,38 @@
+@using sifirdan.Models
+@model IEnumerable<Kitap>
+
+
+<h2>Kitaplar</h2>
+
+<a class="btn btn-primary mb-3" href="/Kitap/Create">Yeni Kitap Ekle</a>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Id</th>
+            <th>Kitap Adı</th>
+            <th>Yazar</th>
+            <th>Sayfa</th>
+            <th>Basım Yılı</th>
+            <th>Kategori</th>
+            <th>İşlem</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Id</td>
+                <td>@item.KitapAdi</td>
+                <td>@item.Yazar</td>
+                <td>@item.SayfaSayisi</td>
+                <td>@item.BasimYili</td>
+                <td>@item.Kategori?.Name</td>
+                <td>
+                    <a class="btn btn-warning" href="/Kitap/Edit/@item.Id">Güncelle</a>
+                    <a class="btn btn-danger" href="/Kitap/Delete/@item.Id">Sil</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

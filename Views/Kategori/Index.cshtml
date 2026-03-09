@@ -1,0 +1,33 @@
+@using sifirdan.Models
+@model IEnumerable<Kategori>
+
+<h2>Kategoriler</h2>
+
+<a class="btn btn-primary" href="/Kategori/Create">Yeni Kategori Ekle</a>
+
+<table class="table mt-3">
+    <thead>
+        <tr>
+            <th>Id</th>
+            <th>Ad</th>
+            <th>Açıklama</th>
+            <th>Tarih</th>
+            <th>İşlem</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Id</td>
+                <td>@item.Name</td>
+                <td>@item.Description</td>
+                <td>@item.CreatedDate.ToShortDateString()</td>
+                <td>
+                    <a class="btn btn-warning" href="/Kategori/Edit/@item.Id">Güncelle</a>
+                    <a class="btn btn-danger" href="/Kategori/Delete/@item.Id">Sil</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

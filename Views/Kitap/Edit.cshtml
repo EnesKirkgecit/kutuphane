@@ -1,0 +1,46 @@
+@using sifirdan.Models
+@model Kitap
+
+<h2>Kitap Güncelle</h2>
+
+<form method="post">
+    <input type="hidden" asp-for="Id" />
+
+    <div class="mb-3">
+        <label>Kitap Adı</label>
+        <input asp-for="KitapAdi" class="form-control" />
+        <span asp-validation-for="KitapAdi" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label>Yazar</label>
+        <input asp-for="Yazar" class="form-control" />
+        <span asp-validation-for="Yazar" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label>Sayfa Sayısı</label>
+        <input asp-for="SayfaSayisi" class="form-control" />
+        <span asp-validation-for="SayfaSayisi" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label>Basım Yılı</label>
+        <input asp-for="BasimYili" class="form-control" />
+        <span asp-validation-for="BasimYili" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label>Kategori</label>
+        <select asp-for="KategoriId" class="form-select" asp-items="@(new SelectList(ViewBag.Kategoriler, "Id", "Name"))">
+            <option value="">-- Seçiniz --</option>
+        </select>
+        <span asp-validation-for="KategoriId" class="text-danger"></span>
+    </div>
+
+    <button class="btn btn-success">Güncelle</button>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
